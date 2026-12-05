@@ -1,0 +1,191 @@
+{
+  "app": { "name": "LILI POS", "tagline": "Store Management System" },
+  "nav": {
+    "dashboard": "Dashboard", "pos": "Point of Sale", "products": "Products",
+    "inventory": "Inventory", "purchases": "Purchases", "suppliers": "Suppliers",
+    "sales": "Sales", "returns": "Returns", "expenses": "Expenses",
+    "reports": "Reports", "users": "Users", "settings": "Settings",
+    "backup": "Backup & Restore", "audit": "Audit Logs", "logout": "Log out"
+  },
+  "auth": {
+    "login": "Sign In", "logout": "Sign Out", "username": "Username",
+    "password": "Password", "displayName": "Full Name", "signIn": "Sign in",
+    "welcome": "Welcome back", "setupTitle": "Welcome to LILI POS",
+    "setupSubtitle": "Create the administrator account to get started",
+    "createAccount": "Create Administrator Account", "confirmPassword": "Confirm Password",
+    "passwordsMismatch": "Passwords do not match", "changePassword": "Change Password",
+    "currentPassword": "Current Password", "newPassword": "New Password",
+    "invalidCredentials": "Invalid username or password"
+  },
+  "common": {
+    "save": "Save", "cancel": "Cancel", "delete": "Delete", "edit": "Edit",
+    "add": "Add", "search": "Search", "close": "Close", "confirm": "Confirm",
+    "loading": "Loading...", "noData": "No data", "actions": "Actions",
+    "name": "Name", "phone": "Phone", "address": "Address", "date": "Date",
+    "total": "Total", "quantity": "Qty", "price": "Price", "cost": "Cost",
+    "status": "Status", "notes": "Notes", "yes": "Yes", "no": "No",
+    "all": "All", "from": "From", "to": "To", "print": "Print",
+    "export": "Export", "import": "Import", "refresh": "Refresh",
+    "active": "Active", "inactive": "Inactive", "back": "Back",
+    "required": "This field is required", "optional": "Optional",
+    "currency": "Currency", "language": "Language", "arabic": "العربية",
+    "english": "English", "confirmDelete": "Are you sure you want to delete this?",
+    "success": "Success", "error": "Error", "view": "View", "details": "Details"
+  },
+  "dashboard": {
+    "title": "Dashboard", "todaySales": "Today's Sales", "todayInvoices": "Today's Invoices",
+    "todayProfit": "Today's Gross Profit", "inventoryValue": "Inventory Value",
+    "products": "Products", "lowStock": "Low Stock", "outOfStock": "Out of Stock",
+    "recentSales": "Recent Sales", "topProducts": "Top Selling Products",
+    "recentMovements": "Recent Stock Movements", "salesChart": "Sales - Last 14 Days",
+    "salesVsProfit": "Sales vs Profit"
+  },
+  "pos": {
+    "title": "Point of Sale", "scanOrSearch": "Scan barcode or search product...",
+    "cart": "Cart", "empty": "Cart is empty", "subtotal": "Subtotal",
+    "discount": "Discount", "tax": "Tax", "total": "Total",
+    "amountPaid": "Amount Paid", "change": "Change",
+    "paymentMethod": "Payment Method", "cash": "Cash", "card": "Card",
+    "completeSale": "Complete Sale", "clearCart": "Clear",
+    "productNotFound": "Product not found", "insufficientStock": "Insufficient stock",
+    "saleCompleted": "Sale completed", "invoiceNumber": "Invoice",
+    "printReceipt": "Print Receipt", "newSale": "New Sale",
+    "qty": "Qty", "remove": "Remove", "price": "Price", "search": "Search products...",
+    "holdForLater": "Held", "payExact": "Exact",
+    "receipt": "Receipt", "customer": "Walk-in Customer"
+  },
+  "products": {
+    "title": "Products", "add": "Add Product", "edit": "Edit Product",
+    "nameAr": "Name (Arabic)", "nameEn": "Name (English)",
+    "sku": "SKU / Code", "barcode": "Barcode", "barcodes": "Barcodes",
+    "category": "Category", "unit": "Unit", "purchasePrice": "Purchase Price",
+    "sellingPrice": "Selling Price", "stock": "Stock", "minStock": "Min Stock",
+    "expiryDate": "Expiry Date", "description": "Description",
+    "noCategory": "No category", "archive": "Archive", "restore": "Restore",
+    "importCsv": "Import CSV", "exportCsv": "Export CSV",
+    "importResult": "Imported {{imported}} products", "importErrors": "Errors",
+    "decimalQty": "Sold by weight / decimal quantity",
+    "categories": "Categories", "addCategory": "Add Category",
+    "confirmArchive": "Archive this product? It will no longer appear for sale.",
+    "lowStock": "Low stock", "outOfStock": "Out of stock"
+  },
+  "inventory": {
+    "title": "Inventory", "movements": "Stock Movements", "adjust": "Adjust Stock",
+    "receive": "Receive Stock", "alerts": "Alerts", "valuation": "Valuation",
+    "type": "Type", "prevQty": "Previous", "change": "Change", "newQty": "New Qty",
+    "reason": "Reason", "user": "User", "ref": "Reference",
+    "adjustTitle": "Stock Adjustment", "receiveTitle": "Receive Stock",
+    "setNewQty": "Set new quantity", "addQty": "Quantity to add",
+    "unitCost": "Unit cost (optional)", "movementType": "Movement type",
+    "damage": "Damaged", "expiry": "Expired", "initial": "Initial",
+    "adjustment": "Adjustment", "purchase": "Purchase", "sale": "Sale",
+    "saleReturn": "Sales Return", "totalValue": "Total Inventory Value",
+    "expiringSoon": "Expiring Soon"
+  },
+  "purchases": {
+    "title": "Purchases", "new": "New Purchase", "invoice": "Purchase Invoice",
+    "supplier": "Supplier", "noSupplier": "No supplier (cash purchase)",
+    "addItem": "Add Item", "item": "Item", "unitCost": "Unit Cost",
+    "discount": "Discount", "paid": "Paid Amount", "remaining": "Remaining",
+    "saveDraft": "Save Draft", "confirm": "Confirm & Receive Stock",
+    "draft": "Draft", "confirmed": "Confirmed", "created": "Created",
+    "subtotal": "Subtotal", "tax": "Tax", "total": "Total",
+    "searchPlaceholder": "Search by invoice #, supplier...",
+    "confirmDelete": "Delete this draft invoice?",
+    "confirmInvoice": "Confirm this draft? Stock will be added to inventory.",
+    "items": "Items", "qty": "Qty"
+  },
+  "suppliers": {
+    "title": "Suppliers", "add": "Add Supplier", "edit": "Edit Supplier",
+    "contactPerson": "Contact Person", "openingBalance": "Opening Balance",
+    "balance": "Balance", "pay": "Record Payment", "payment": "Payment",
+    "amount": "Amount", "statement": "Statement", "history": "Purchase History",
+    "payments": "Payments", "owes": "We owe", "confirmDelete": "Delete this supplier?"
+  },
+  "sales": {
+    "title": "Sales Invoices", "invoice": "Invoice", "cashier": "Cashier",
+    "payment": "Payment", "void": "Void", "voidReason": "Reason for voiding",
+    "confirmVoid": "Void this invoice? Stock will be restored.",
+    "view": "View", "returned": "Returned", "completed": "Completed",
+    "voided": "Voided", "searchPlaceholder": "Search invoice #..."
+  },
+  "returns": {
+    "title": "Sales Returns", "new": "New Return", "selectInvoice": "Select Invoice",
+    "returnQty": "Return Qty", "restock": "Return to stock",
+    "reason": "Return reason", "refund": "Refund", "refundMethod": "Refund method",
+    "returnable": "Returnable", "alreadyReturned": "Already returned",
+    "notSellable": "Not sellable (damaged)", "processReturn": "Process Return",
+    "returnNumber": "Return #", "originalInvoice": "Original Invoice",
+    "confirmReturn": "Process this return?"
+  },
+  "expenses": {
+    "title": "Expenses", "add": "Add Expense", "category": "Category",
+    "description": "Description", "amount": "Amount", "date": "Date",
+    "electricity": "Electricity", "water": "Water", "rent": "Rent",
+    "salaries": "Salaries", "transportation": "Transportation",
+    "maintenance": "Maintenance", "supplies": "Supplies", "other": "Other",
+    "total": "Total Expenses"
+  },
+  "reports": {
+    "title": "Reports", "sales": "Sales Report", "financial": "Financial Report",
+    "revenue": "Revenue", "cogs": "Cost of Goods Sold", "grossProfit": "Gross Profit",
+    "netProfit": "Net Profit", "expenses": "Expenses", "returns": "Returns",
+    "netRevenue": "Net Revenue", "purchases": "Purchases",
+    "byProduct": "Sales by Product", "byCategory": "Sales by Category",
+    "byCashier": "Sales by Cashier", "byPayment": "By Payment Method",
+    "byDay": "Daily Sales", "inventory": "Inventory Report",
+    "stockMovements": "Stock Movement History", "valuation": "Inventory Valuation",
+    "cashFlow": "Cash Flow", "supplierBalances": "Supplier Balances",
+    "generate": "Generate", "avgInvoice": "Avg Invoice",
+    "profitNote": "Gross Profit = Net Sales - Cost of Goods Sold. Net Profit = Gross Profit - Expenses."
+  },
+  "users": {
+    "title": "Users", "add": "Add User", "edit": "Edit User",
+    "role": "Role", "admin": "Administrator", "cashier": "Cashier",
+    "canReturn": "Can process returns", "active": "Active",
+    "confirmDelete": "Delete this user?", "lastAdmin": "Cannot delete the last admin"
+  },
+  "settings": {
+    "title": "Settings", "store": "Store Information", "storeNameAr": "Store Name (Arabic)",
+    "storeNameEn": "Store Name (English)", "storeAddress": "Address", "storePhone": "Phone",
+    "receipt": "Receipt", "receiptFooter": "Receipt Footer", "receiptWidth": "Receipt Width (mm)",
+    "paymentMethods": "Payment Methods", "addMethod": "Add method",
+    "inventory": "Inventory", "lowStockDefault": "Default min stock",
+    "allowNegative": "Allow negative stock", "allowReturns": "Allow cashiers to process returns",
+    "tax": "Tax", "taxRate": "Tax rate (%)", "taxName": "Tax name",
+    "backup": "Backup", "backupPath": "Backup folder", "backupFrequency": "Frequency",
+    "backupRetention": "Keep backups (days)", "daily": "Daily", "weekly": "Weekly",
+    "monthly": "Monthly", "manual": "Manual only",
+    "dateTime": "Date & Time", "dateFormat": "Date format", "timeFormat": "Time format",
+    "12h": "12-hour", "24h": "24-hour", "language": "Interface Language",
+    "appearance": "Appearance", "saved": "Settings saved"
+  },
+  "backup": {
+    "title": "Backup & Restore", "createNow": "Create Backup Now",
+    "restore": "Restore", "history": "Backup History", "file": "File",
+    "size": "Size", "date": "Date", "kind": "Type", "manual": "Manual",
+    "auto": "Automatic", "preMigration": "Pre-migration",
+    "restoreWarning": "Restoring will replace ALL current data. A safety backup will be created first. The app will restart.",
+    "confirmRestore": "Restore this backup?", "integrityOk": "Backup verified OK",
+    "integrityFail": "Backup file is corrupted", "created": "Backup created",
+    "pickFile": "Choose backup file", "restartNotice": "Application will restart..."
+  },
+  "audit": {
+    "title": "Audit Logs", "action": "Action", "entity": "Record",
+    "user": "User", "time": "Time", "details": "Details"
+  },
+  "receipt": {
+    "title": "Receipt", "invoice": "Invoice", "date": "Date", "cashier": "Cashier",
+    "item": "Item", "qty": "Qty", "price": "Price", "total": "Total",
+    "subtotal": "Subtotal", "discount": "Discount", "tax": "Tax",
+    "paid": "Paid", "change": "Change", "thankYou": "Thank you!",
+    "returnReceipt": "RETURN RECEIPT", "originalInvoice": "Original Invoice",
+    "voided": "*** VOIDED ***", "customerCopy": "Customer Copy"
+  },
+  "errors": {
+    "generic": "Something went wrong", "network": "Connection error",
+    "permission": "You don't have permission for this action",
+    "notFound": "Not found", "required": "Required field missing"
+  },
+  "pos2": {}
+}

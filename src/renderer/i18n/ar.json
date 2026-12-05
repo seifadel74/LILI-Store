@@ -1,0 +1,191 @@
+{
+  "app": { "name": "نقاط بيع ليلي", "tagline": "نظام إدارة المتجر" },
+  "nav": {
+    "dashboard": "لوحة التحكم", "pos": "نقطة البيع", "products": "المنتجات",
+    "inventory": "المخزون", "purchases": "المشتريات", "suppliers": "الموردون",
+    "sales": "المبيعات", "returns": "المرتجعات", "expenses": "المصروفات",
+    "reports": "التقارير", "users": "المستخدمون", "settings": "الإعدادات",
+    "backup": "النسخ الاحتياطي", "audit": "سجل العمليات", "logout": "تسجيل الخروج"
+  },
+  "auth": {
+    "login": "تسجيل الدخول", "logout": "تسجيل الخروج", "username": "اسم المستخدم",
+    "password": "كلمة المرور", "displayName": "الاسم الكامل", "signIn": "دخول",
+    "welcome": "مرحباً بعودتك", "setupTitle": "مرحباً بك في نظام ليلي",
+    "setupSubtitle": "أنشئ حساب المدير للبدء",
+    "createAccount": "إنشاء حساب المدير", "confirmPassword": "تأكيد كلمة المرور",
+    "passwordsMismatch": "كلمتا المرور غير متطابقتين", "changePassword": "تغيير كلمة المرور",
+    "currentPassword": "كلمة المرور الحالية", "newPassword": "كلمة المرور الجديدة",
+    "invalidCredentials": "اسم المستخدم أو كلمة المرور غير صحيحة"
+  },
+  "common": {
+    "save": "حفظ", "cancel": "إلغاء", "delete": "حذف", "edit": "تعديل",
+    "add": "إضافة", "search": "بحث", "close": "إغلاق", "confirm": "تأكيد",
+    "loading": "جارٍ التحميل...", "noData": "لا توجد بيانات", "actions": "إجراءات",
+    "name": "الاسم", "phone": "الهاتف", "address": "العنوان", "date": "التاريخ",
+    "total": "الإجمالي", "quantity": "الكمية", "price": "السعر", "cost": "التكلفة",
+    "status": "الحالة", "notes": "ملاحظات", "yes": "نعم", "no": "لا",
+    "all": "الكل", "from": "من", "to": "إلى", "print": "طباعة",
+    "export": "تصدير", "import": "استيراد", "refresh": "تحديث",
+    "active": "نشط", "inactive": "غير نشط", "back": "رجوع",
+    "required": "هذا الحقل مطلوب", "optional": "اختياري",
+    "currency": "العملة", "language": "اللغة", "arabic": "العربية",
+    "english": "English", "confirmDelete": "هل أنت متأكد من الحذف؟",
+    "success": "تم بنجاح", "error": "خطأ", "view": "عرض", "details": "التفاصيل"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم", "todaySales": "مبيعات اليوم", "todayInvoices": "فواتير اليوم",
+    "todayProfit": "ربح اليوم", "inventoryValue": "قيمة المخزون",
+    "products": "المنتجات", "lowStock": "مخزون منخفض", "outOfStock": "نفد المخزون",
+    "recentSales": "أحدث المبيعات", "topProducts": "الأكثر مبيعاً",
+    "recentMovements": "أحدث حركات المخزون", "salesChart": "المبيعات - آخر 14 يوم",
+    "salesVsProfit": "المبيعات مقابل الربح"
+  },
+  "pos": {
+    "title": "نقطة البيع", "scanOrSearch": "امسح الباركود أو ابحث عن منتج...",
+    "cart": "السلة", "empty": "السلة فارغة", "subtotal": "المجموع الفرعي",
+    "discount": "الخصم", "tax": "الضريبة", "total": "الإجمالي",
+    "amountPaid": "المبلغ المدفوع", "change": "الباقي",
+    "paymentMethod": "طريقة الدفع", "cash": "نقدي", "card": "بطاقة",
+    "completeSale": "إتمام البيع", "clearCart": "إفراغ",
+    "productNotFound": "المنتج غير موجود", "insufficientStock": "الكمية غير كافية",
+    "saleCompleted": "تم البيع بنجاح", "invoiceNumber": "الفاتورة",
+    "printReceipt": "طباعة الإيصال", "newSale": "بيع جديد",
+    "qty": "الكمية", "remove": "حذف", "price": "السعر", "search": "ابحث عن المنتجات...",
+    "holdForLater": "معلّقة", "payExact": "المبلغ بالضبط",
+    "receipt": "إيصال", "customer": "عميل نقدي"
+  },
+  "products": {
+    "title": "المنتجات", "add": "إضافة منتج", "edit": "تعديل منتج",
+    "nameAr": "الاسم (عربي)", "nameEn": "الاسم (إنجليزي)",
+    "sku": "رمز المنتج / SKU", "barcode": "الباركود", "barcodes": "الباركودات",
+    "category": "الفئة", "unit": "الوحدة", "purchasePrice": "سعر الشراء",
+    "sellingPrice": "سعر البيع", "stock": "المخزون", "minStock": "حد الطلب",
+    "expiryDate": "تاريخ الانتهاء", "description": "الوصف",
+    "noCategory": "بدون فئة", "archive": "أرشفة", "restore": "استعادة",
+    "importCsv": "استيراد CSV", "exportCsv": "تصدير CSV",
+    "importResult": "تم استيراد {{imported}} منتج", "importErrors": "الأخطاء",
+    "decimalQty": "يُباع بالوزن / كمية عشرية",
+    "categories": "الفئات", "addCategory": "إضافة فئة",
+    "confirmArchive": "أرشفة هذا المنتج؟ لن يظهر في البيع بعد الآن.",
+    "lowStock": "مخزون منخفض", "outOfStock": "نفد المخزون"
+  },
+  "inventory": {
+    "title": "المخزون", "movements": "حركات المخزون", "adjust": "تعديل المخزون",
+    "receive": "استلام بضاعة", "alerts": "التنبيهات", "valuation": "التقييم",
+    "type": "النوع", "prevQty": "السابق", "change": "التغيير", "newQty": "الجديد",
+    "reason": "السبب", "user": "المستخدم", "ref": "المرجع",
+    "adjustTitle": "تعديل المخزون", "receiveTitle": "استلام بضاعة",
+    "setNewQty": "تعيين الكمية الجديدة", "addQty": "الكمية المضافة",
+    "unitCost": "تكلفة الوحدة (اختياري)", "movementType": "نوع الحركة",
+    "damage": "تالف", "expiry": "منتهي الصلاحية", "initial": "مخزون أولي",
+    "adjustment": "تعديل", "purchase": "شراء", "sale": "بيع",
+    "saleReturn": "مرتجع مبيعات", "totalValue": "إجمالي قيمة المخزون",
+    "expiringSoon": "قرب انتهاء الصلاحية"
+  },
+  "purchases": {
+    "title": "المشتريات", "new": "فاتورة شراء جديدة", "invoice": "فاتورة شراء",
+    "supplier": "المورد", "noSupplier": "بدون مورد (شراء نقدي)",
+    "addItem": "إضافة صنف", "item": "الصنف", "unitCost": "سعر التكلفة",
+    "discount": "الخصم", "paid": "المدفوع", "remaining": "المتبقي",
+    "saveDraft": "حفظ مسودة", "confirm": "تأكيد واستلام المخزون",
+    "draft": "مسودة", "confirmed": "مؤكدة", "created": "التاريخ",
+    "subtotal": "المجموع الفرعي", "tax": "الضريبة", "total": "الإجمالي",
+    "searchPlaceholder": "ابحث برقم الفاتورة أو المورد...",
+    "confirmDelete": "حذف مسودة الفاتورة؟",
+    "confirmInvoice": "تأكيد هذه المسودة؟ سيتم إضافة المخزون.",
+    "items": "الأصناف", "qty": "الكمية"
+  },
+  "suppliers": {
+    "title": "الموردون", "add": "إضافة مورد", "edit": "تعديل مورد",
+    "contactPerson": "جهة الاتصال", "openingBalance": "الرصيد الافتتاحي",
+    "balance": "الرصيد", "pay": "تسجيل دفعة", "payment": "دفعة",
+    "amount": "المبلغ", "statement": "كشف حساب", "history": "سجل المشتريات",
+    "payments": "المدفوعات", "owes": "مستحق لنا", "confirmDelete": "حذف هذا المورد؟"
+  },
+  "sales": {
+    "title": "فواتير المبيعات", "invoice": "الفاتورة", "cashier": "الكاشير",
+    "payment": "الدفع", "void": "إلغاء", "voidReason": "سبب الإلغاء",
+    "confirmVoid": "إلغاء هذه الفاتورة؟ سيتم إعادة المخزون.",
+    "view": "عرض", "returned": "مُرجعة", "completed": "مكتملة",
+    "voided": "ملغاة", "searchPlaceholder": "ابحث برقم الفاتورة..."
+  },
+  "returns": {
+    "title": "مرتجعات المبيعات", "new": "مرتجع جديد", "selectInvoice": "اختر الفاتورة",
+    "returnQty": "كمية الإرجاع", "restock": "إعادة للمخزون",
+    "reason": "سبب الإرجاع", "refund": "المبلغ المسترد", "refundMethod": "طريقة الاسترداد",
+    "returnable": "قابل للإرجاع", "alreadyReturned": "تم إرجاعه",
+    "notSellable": "غير صالح للبيع (تالف)", "processReturn": "تنفيذ الإرجاع",
+    "returnNumber": "رقم الإرجاع", "originalInvoice": "الفاتورة الأصلية",
+    "confirmReturn": "تنفيذ هذا الإرجاع؟"
+  },
+  "expenses": {
+    "title": "المصروفات", "add": "إضافة مصروف", "category": "الفئة",
+    "description": "الوصف", "amount": "المبلغ", "date": "التاريخ",
+    "electricity": "كهرباء", "water": "مياه", "rent": "إيجار",
+    "salaries": "رواتب", "transportation": "مواصلات",
+    "maintenance": "صيانة", "supplies": "مستلزمات", "other": "أخرى",
+    "total": "إجمالي المصروفات"
+  },
+  "reports": {
+    "title": "التقارير", "sales": "تقرير المبيعات", "financial": "التقرير المالي",
+    "revenue": "الإيرادات", "cogs": "تكلفة البضاعة المباعة", "grossProfit": "مجمل الربح",
+    "netProfit": "صافي الربح", "expenses": "المصروفات", "returns": "المرتجعات",
+    "netRevenue": "صافي الإيرادات", "purchases": "المشتريات",
+    "byProduct": "المبيعات حسب المنتج", "byCategory": "المبيعات حسب الفئة",
+    "byCashier": "المبيعات حسب الكاشير", "byPayment": "حسب طريقة الدفع",
+    "byDay": "المبيعات اليومية", "inventory": "تقرير المخزون",
+    "stockMovements": "سجل حركات المخزون", "valuation": "تقييم المخزون",
+    "cashFlow": "التدفق النقدي", "supplierBalances": "أرصدة الموردين",
+    "generate": "عرض", "avgInvoice": "متوسط الفاتورة",
+    "profitNote": "مجمل الربح = صافي المبيعات - تكلفة البضاعة. صافي الربح = مجمل الربح - المصروفات."
+  },
+  "users": {
+    "title": "المستخدمون", "add": "إضافة مستخدم", "edit": "تعديل مستخدم",
+    "role": "الدور", "admin": "مدير", "cashier": "كاشير",
+    "canReturn": "يمكنه معالجة المرتجعات", "active": "نشط",
+    "confirmDelete": "حذف هذا المستخدم؟", "lastAdmin": "لا يمكن حذف آخر مدير"
+  },
+  "settings": {
+    "title": "الإعدادات", "store": "بيانات المتجر", "storeNameAr": "اسم المتجر (عربي)",
+    "storeNameEn": "اسم المتجر (إنجليزي)", "storeAddress": "العنوان", "storePhone": "الهاتف",
+    "receipt": "الإيصال", "receiptFooter": "تذييل الإيصال", "receiptWidth": "عرض الإيصال (مم)",
+    "paymentMethods": "طرق الدفع", "addMethod": "إضافة طريقة",
+    "inventory": "المخزون", "lowStockDefault": "حد المخزون الافتراضي",
+    "allowNegative": "السماح بمخزون سالب", "allowReturns": "السماح للكاشير بمعالجة المرتجعات",
+    "tax": "الضريبة", "taxRate": "نسبة الضريبة (%)", "taxName": "اسم الضريبة",
+    "backup": "النسخ الاحتياطي", "backupPath": "مجلد النسخ", "backupFrequency": "التكرار",
+    "backupRetention": "الاحتفاظ بالنسخ (أيام)", "daily": "يومي", "weekly": "أسبوعي",
+    "monthly": "شهري", "manual": "يدوي فقط",
+    "dateTime": "التاريخ والوقت", "dateFormat": "تنسيق التاريخ", "timeFormat": "تنسيق الوقت",
+    "12h": "12 ساعة", "24h": "24 ساعة", "language": "لغة الواجهة",
+    "appearance": "المظهر", "saved": "تم حفظ الإعدادات"
+  },
+  "backup": {
+    "title": "النسخ الاحتياطي والاستعادة", "createNow": "إنشاء نسخة الآن",
+    "restore": "استعادة", "history": "سجل النسخ", "file": "الملف",
+    "size": "الحجم", "date": "التاريخ", "kind": "النوع", "manual": "يدوي",
+    "auto": "تلقائي", "preMigration": "قبل الترحيل",
+    "restoreWarning": "الاستعادة ستستبدل جميع البيانات الحالية. سيتم إنشاء نسخة أمان أولاً. سيتم إعادة تشغيل التطبيق.",
+    "confirmRestore": "استعادة هذه النسخة؟", "integrityOk": "النسخة سليمة",
+    "integrityFail": "ملف النسخة تالف", "created": "تم إنشاء النسخة",
+    "pickFile": "اختر ملف النسخة", "restartNotice": "سيتم إعادة تشغيل التطبيق..."
+  },
+  "audit": {
+    "title": "سجل العمليات", "action": "العملية", "entity": "السجل",
+    "user": "المستخدم", "time": "الوقت", "details": "التفاصيل"
+  },
+  "receipt": {
+    "title": "إيصال", "invoice": "فاتورة", "date": "التاريخ", "cashier": "الكاشير",
+    "item": "الصنف", "qty": "الكمية", "price": "السعر", "total": "الإجمالي",
+    "subtotal": "المجموع الفرعي", "discount": "الخصم", "tax": "الضريبة",
+    "paid": "المدفوع", "change": "الباقي", "thankYou": "شكراً لزيارتكم!",
+    "returnReceipt": "إيصال مرتجع", "originalInvoice": "الفاتورة الأصلية",
+    "voided": "*** ملغاة ***", "customerCopy": "نسخة العميل"
+  },
+  "errors": {
+    "generic": "حدث خطأ ما", "network": "خطأ في الاتصال",
+    "permission": "ليس لديك صلاحية لهذا الإجراء",
+    "notFound": "غير موجود", "required": "حقل مطلوب"
+  },
+  "pos2": {}
+}

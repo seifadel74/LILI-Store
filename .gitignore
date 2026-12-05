@@ -1,0 +1,10 @@
+node_modules/
+.vite/
+out/
+*.db
+*.db-wal
+*.db-shm
+backups/
+.DS_Store
+.electron-dist/
+*.log
