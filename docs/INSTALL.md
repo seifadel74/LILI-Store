@@ -1,35 +1,71 @@
-# LILI POS — Installation Guide
+# LILI POS — Installation Guide (English)
 
 ## What you need
 
-- A Windows 10 or Windows 11 64-bit computer.
-- Nothing else. No internet connection, Node.js, or other software is required.
+- Windows 10 or Windows 11, **64-bit**.
+- A PC with at least 4 GB RAM and ~500 MB free disk space.
+- **Nothing else.** No internet connection, Node.js, or any other software is required — everything is included in the installer.
 
 ## Install
 
-1. Run **`LiliPOS-1.0.0 Setup.exe`** (Squirrel installer).
-2. The app installs to your user folder and creates shortcuts in the Start Menu.
-3. Launch **LILI POS** from the Start Menu.
+1. Double-click **`LiliPOS-Setup-1.0.0-x64.exe`**.
+2. The installation wizard opens. Click **Next** through the pages:
+   - Accept the license.
+   - Choose the install folder (the default is fine for most stores).
+   - Choose whether to create **Desktop** and **Start Menu** shortcuts.
+3. Click **Install**, then **Finish**. You can leave **"Run Lili POS"** checked to start the app immediately.
 
-> If Windows SmartScreen shows a warning (the app is not code-signed), click **More info → Run anyway**.
+The app installs to `%LOCALAPPDATA%\Programs\Lili POS\` — **no administrator rights are needed**.
+
+> If Windows SmartScreen shows a warning (the app is not code-signed yet), click **More info → Run anyway**.
 
 ## First run
 
-1. The **setup wizard** opens automatically.
-2. Enter the store name, your administrator name, and a strong password (minimum 8 characters).
+1. The **setup wizard** appears automatically.
+2. Enter the **store name**, your **administrator name**, and a **password** (minimum 8 characters).
 3. Choose your language (English or Arabic) — you can switch later in **Settings**.
 4. Click **Create account & start**.
 
-All data is stored locally in `%APPDATA%\lili-pos\` — it is never stored inside the program folder, so reinstalling or moving the app does not lose your data.
+## Where your data lives
 
-## Portable alternative
+All store data — products, sales, settings, backups — is stored in:
 
-`LiliPOS-win32-x64-1.0.0.zip` contains the same application without an installer. Extract it anywhere and run `LiliPOS.exe`.
+```
+%APPDATA%\lili-pos\lilipos.db
+```
+
+This is **outside** the program folder, so:
+
+- Reinstalling or upgrading the app **never touches your data**.
+- Each Windows user account gets its own separate database.
+- To move the store to another PC, copy that folder (or use **Backup & Restore** inside the app).
 
 ## Updating
 
-Re-run the newer `Setup.exe`. Your database is untouched.
+1. Download the newer `LiliPOS-Setup-X.Y.Z-x64.exe`.
+2. Run it — it installs over the old version.
+3. Your database, products, sales, and settings are preserved automatically.
 
 ## Uninstalling
 
-Use **Windows Settings → Apps → LILI POS → Uninstall**, or the uninstaller created by the installer. Your database in `%APPDATA%\lili-pos\` is kept — delete that folder manually only if you want to erase all data.
+1. Windows **Settings → Apps → Lili POS → Uninstall**, or run **`Uninstall Lili POS.exe`** from the install folder.
+2. The program files and shortcuts are removed.
+
+**Your store data is NOT deleted** by the uninstaller. If you want to erase all data permanently:
+
+1. First create a final backup inside the app (**Backup & Restore → Create backup**).
+2. Then delete the folder `%APPDATA%\lili-pos\` manually.
+
+## Portable version
+
+`LiliPOS-win32-x64-1.0.0.zip` contains the same app without an installer. Extract it anywhere and run `LiliPOS.exe` — useful for trying the app or running from a USB drive. Data still goes to `%APPDATA%\lili-pos\`.
+
+## Verifying the download
+
+Each release ships a `.sha256` file next to the installer. Verify with PowerShell:
+
+```powershell
+Get-FileHash .\LiliPOS-Setup-1.0.0-x64.exe -Algorithm SHA256
+```
+
+Compare the hash with the value in `LiliPOS-Setup-1.0.0-x64.exe.sha256`.

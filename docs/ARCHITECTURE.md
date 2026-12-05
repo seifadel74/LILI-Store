@@ -78,7 +78,9 @@ ipc.handle('product.create', (e, input) => {
 - Vite builds three targets: main (`vite.main.config.ts` → `.vite/build/main.js`), preload (`.vite/build/preload.cjs`), renderer (`.vite/renderer/main_window/`).
 - Electron Forge packages with `plugin-vite` + `plugin-auto-unpack-natives` (unpacks `better-sqlite3.node` to `app.asar.unpacked`).
 - `forge.config.ts` `packageAfterCopy` hook copies the runtime deps (`better-sqlite3`, `bindings`, `file-uri-to-path`) into the asar — required because the Vite plugin's packager ignore ships only `/.vite`.
-- Makers: Squirrel.Windows (`Setup.exe` + `Setup.msi`) and ZIP.
+- `forge.config.ts` `prePackage` hook runs `electron-rebuild -w better-sqlite3` before every package — `npm test` rebuilds the module for the Node.js ABI, and without this the packaged app would ship the wrong ABI and crash on launch.
+- Makers: ZIP (portable). The **customer installer is NSIS**, built by `electron-builder` (`npm run installer:nsis`) wrapping the Forge-produced `out/LiliPOS-win32-x64` folder via `--prepackaged`, so the installer always contains exactly what Forge packaged. Config: `electron-builder.yml` (assisted wizard, per-user install, desktop + Start Menu shortcuts, run-after-finish, `deleteAppDataOnUninstall: false`).
+- Squirrel.Windows maker remains available via `npm run make` for internal/CI use but is not the customer deliverable.
 
 ### Known build-environment quirk
 
@@ -88,6 +90,6 @@ Also: never set `ELECTRON_RUN_AS_NODE=1` in the user environment — it makes ev
 
 ## Testing
 
-`npm test` (Vitest, `tests/core.test.ts`) runs the services against a temp SQLite DB — no Electron needed. 19 tests cover: purchase→stock, barcode sale→stock decrease, profit math, partial/full returns, permissions, duplicate barcode, insufficient stock, transaction rollback, backup/restore, and persistence across "restarts".
+`npm test` (Vitest) runs the services against temp SQLite DBs — no Electron needed. 59 tests cover: purchase→stock, barcode sale→stock decrease, profit math, partial/full returns, permissions, duplicate barcode, insufficient stock, transaction rollback, backup/restore, persistence across "restarts", IPC-level authorization (settings, printing, sensitive channels), audit regressions, and query performance at 3,000 products / 800 sales.
 
 Not covered by automation: real thermal printer output, physical barcode scanner HID input, and the installer UI — these need hardware/manual verification.

@@ -1,0 +1,27 @@
+appId: com.lilistore.lilipos
+productName: Lili POS
+copyright: Copyright © 2026 LILI Store
+directories:
+  output: release
+  buildResources: assets
+# The app is packaged by Electron Forge (npm run build -> out/LiliPOS-win32-x64).
+# electron-builder wraps that verified folder into the NSIS installer via
+# --prepackaged, so no second packaging pipeline can drift from the tested app.
+win:
+  target: nsis
+  artifactName: LiliPOS-Setup-${version}-x64.${ext}
+nsis:
+  # Assisted installer = real wizard pages (welcome, license, directory,
+  # shortcuts, finish). Per-user install: no admin rights required.
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  runAfterFinish: true
+  menuCategory: Lili POS
+  shortcutName: Lili POS
+  # CRITICAL: never delete %APPDATA% store data on uninstall.
+  deleteAppDataOnUninstall: false
+  uninstallDisplayName: Lili POS ${version}
+  license: assets/EULA.txt

@@ -1,4 +1,5 @@
 import { cpSync, existsSync, mkdirSync } from 'node:fs'
+import { execSync } from 'node:child_process'
 import path from 'node:path'
 import type { ForgeConfig } from '@electron-forge/shared-types'
 
@@ -13,6 +14,12 @@ const RUNTIME_FILES: Record<string, string[]> = {
 
 const config: ForgeConfig = {
   hooks: {
+    // `npm test` rebuilds better-sqlite3 for the Node.js ABI, which would
+    // otherwise be copied into the package and crash on launch
+    // (NODE_MODULE_VERSION mismatch). Always rebuild for Electron first.
+    prePackage: async () => {
+      execSync('npx electron-rebuild -f -w better-sqlite3', { stdio: 'inherit' })
+    },
     packageAfterCopy: async (_forgeConfig, buildPath) => {
       const srcRoot = path.resolve(process.cwd(), 'node_modules')
       const destRoot = path.join(buildPath, 'node_modules')

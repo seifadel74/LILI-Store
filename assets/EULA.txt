@@ -1,0 +1,26 @@
+Lili POS — End User License Agreement
+
+Copyright © 2026 LILI Store. All rights reserved.
+
+1. LICENSE
+   Lili POS is licensed, not sold. This license grants you the right to
+   install and use one copy of the software on computers you own or control
+   for your own supermarket operations.
+
+2. RESTRICTIONS
+   You may not reverse engineer, decompile, redistribute, or rent the
+   software, except where such restriction is prohibited by applicable law.
+
+3. YOUR DATA
+   All store data (products, sales, settings, backups) is stored locally on
+   your computer in your Windows user profile. LILI Store never receives,
+   accesses, or transmits your business data. The software works fully
+   offline.
+
+4. NO WARRANTY
+   The software is provided "as is" without warranties of any kind. Keep
+   regular backups of your data using the built-in Backup feature.
+
+5. LIABILITY
+   To the maximum extent permitted by law, LILI Store is not liable for
+   indirect or consequential damages arising from use of the software.

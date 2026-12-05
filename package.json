@@ -14,25 +14,27 @@
     "rebuild:electron": "electron-rebuild -f -w better-sqlite3",
     "rebuild:node": "npm rebuild better-sqlite3",
     "typecheck": "tsc --noEmit",
-    "postinstall": "node tools/patch-packager-unzip.js"
+    "postinstall": "node tools/patch-packager-unzip.js",
+    "installer:nsis": "electron-builder --win nsis --prepackaged out/LiliPOS-win32-x64",
+    "release": "npm run build && npm run installer:nsis"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
+    "i18next": "^23.16.0",
     "lucide-react": "^0.462.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^15.4.0",
     "react-router-dom": "^6.28.0",
     "recharts": "^2.13.3",
-    "zod": "^3.24.0",
-    "i18next": "^23.16.0"
+    "zod": "^3.24.0"
   },
   "devDependencies": {
     "@electron-forge/cli": "^7.8.0",
     "@electron-forge/maker-squirrel": "^7.8.0",
     "@electron-forge/maker-zip": "^7.8.0",
-    "@electron-forge/plugin-vite": "^7.8.0",
     "@electron-forge/plugin-auto-unpack-natives": "^7.8.0",
+    "@electron-forge/plugin-vite": "^7.8.0",
     "@electron/rebuild": "^3.7.0",
     "@types/better-sqlite3": "^7.6.12",
     "@types/node": "^20.17.0",
@@ -41,6 +43,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "electron": "^33.3.0",
+    "electron-builder": "^26.18.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
     "typescript": "^5.6.3",

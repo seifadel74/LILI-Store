@@ -72,12 +72,16 @@ npm run rebuild:electron   # build better-sqlite3 for Electron ABI (once)
 npm run dev                # electron-forge start (dev)
 npm test                   # vitest (auto-rebuilds node-ABI binding first)
 npm run typecheck
-npm run make               # produces Windows installer in out/
+npm run build              # electron-forge package -> out/LiliPOS-win32-x64
+npm run installer:nsis     # NSIS installer -> release/LiliPOS-Setup-<ver>-x64.exe
+npm run release            # build + installer in one step
 ```
 
-> **Native module note**: `better-sqlite3` is a native module. `npm test` rebuilds it for Node.js; `npm run rebuild:electron` (or `electron-forge make`, via `plugin-auto-unpack-natives`) builds it for Electron. Prebuilt binaries are downloaded — no C++ toolchain required.
+> **Native module note**: `better-sqlite3` is a native module. `npm test` rebuilds it for Node.js; the Forge `prePackage` hook automatically rebuilds it for the Electron ABI before every package, so the installer always ships the correct binary — no manual step needed. Prebuilt binaries are downloaded — no C++ toolchain required.
 >
-> **Packaging note**: on some machines `@electron/packager`'s `extract-zip` stalls while unpacking the Electron archive. If `electron-forge package`/`make` hangs at "Finalizing package", patch `node_modules/@electron/packager/dist/unzip.js` to extract with `C:\Windows\System32\tar.exe` (see `docs/ARCHITECTURE.md`). Also ensure `ELECTRON_RUN_AS_NODE` is **not** set in your environment, or the packaged app will exit silently.
+> **Packaging note**: on some machines `@electron/packager`'s `extract-zip` stalls while unpacking the Electron archive. The `postinstall` script (`tools/patch-packager-unzip.js`) applies the `tar.exe` workaround automatically on every `npm install`. Also ensure `ELECTRON_RUN_AS_NODE` is **not** set in your environment, or the packaged app will exit silently.
+>
+> **Customer installer**: `release/LiliPOS-Setup-<version>-x64.exe` is a per-user NSIS installer (no admin rights needed) that creates Desktop/Start Menu shortcuts and never deletes store data on uninstall. See `docs/INSTALL.md` / `docs/INSTALL.ar.md`.
 
 ## Database
 

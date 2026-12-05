@@ -8,3 +8,4 @@ backups/
 .DS_Store
 .electron-dist/
 *.log
+release/
