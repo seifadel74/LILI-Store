@@ -14,7 +14,7 @@ Severity classes: **Critical / High / Medium / Low / Informational**.
 |---|---|
 | App launch (packaged `LiliPOS.exe`) | Window "LILI POS" opens; DB created at `%APPDATA%\lili-pos\lilipos.db` |
 | First-run setup wizard | Creates admin, no hardcoded passwords |
-| Login / session | Argon2id hashing, session in main process only |
+| Login / session | scrypt hashing, session in main process only |
 | Products CRUD, archive, CSV import/export | Working, Zod-validated |
 | Purchases → stock increase + weighted-average cost | Verified in tests |
 | Barcode sale → stock decrease → profit calc | Verified in tests |
@@ -107,14 +107,14 @@ Seeded test DB: **3,000 products, 800 sales invoices** (plus stock movements, re
 | Full-history financial report | 2.9 ms |
 | Dashboard (all widgets) | 4.9 ms |
 
-No bottlenecks found. WAL mode + indexes on barcode/name/FK columns are effective. Argon2id login (~50–100 ms) is the slowest operation and is appropriately infrequent.
+No bottlenecks found. WAL mode + indexes on barcode/name/FK columns are effective. scrypt login (~50–100 ms) is the slowest operation and is appropriately infrequent.
 
 ## 9. Security findings
 
 - **Fixed (Critical)**: user-management privilege escalation (B1).
 - **Fixed (High)**: unauthenticated catalog enumeration (B2), POS price override (B3).
 - **Fixed (Medium)**: settings tampering by cashier (B6), backup-file probing (B7), no login throttling (B9).
-- **Verified good**: contextIsolation on, nodeIntegration off, sandboxed renderer, preload exposes only `invoke()`, all SQL parameterized, FK enforcement ON, WAL + busy_timeout, monetary values in integer cents, passwords Argon2id, secrets not logged.
+- **Verified good**: contextIsolation on, nodeIntegration off, sandboxed renderer, preload exposes only `invoke()`, all SQL parameterized, FK enforcement ON, WAL + busy_timeout, monetary values in integer cents, passwords scrypt, secrets not logged.
 - **Remaining**: DB file itself is unencrypted (standard for offline POS — physical access = data access); backups inherit same exposure. Recommend OS-level disk encryption (BitLocker) for sensitive deployments — informational.
 
 ## 10. Final production-readiness assessment

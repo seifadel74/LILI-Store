@@ -31,7 +31,7 @@ Built with **Electron + React + TypeScript + SQLite (better-sqlite3)**, packaged
 | Validation | Zod schemas on every IPC boundary |
 | Charts | Recharts |
 | i18n | i18next (en/ar JSON resources) |
-| Tests | Vitest (19 tests covering the core business flows) |
+| Tests | Vitest (59 tests: core flows, IPC security, audit, performance) |
 
 ## Architecture
 

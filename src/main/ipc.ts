@@ -2,7 +2,7 @@ import { ipcMain, dialog, BrowserWindow, app } from 'electron'
 import path from 'path'
 import fs from 'fs'
 import { getDb, openDatabase, closeDatabase, integrityCheck, getDbPath } from './db'
-import { setSession, getSession, requireUser } from './session'
+import { setSession, getSession, requireUser, requirePermission } from './session'
 import * as auth from './authService'
 import * as products from './products'
 import * as inventory from './inventory'
@@ -17,6 +17,7 @@ import { getAllSettings, saveSettings, setSetting } from './settings'
 import { audit } from './audit'
 import { saleSchema, productSchema, purchaseInvoiceSchema, salesReturnSchema, expenseSchema, supplierPaymentSchema, stockAdjustmentSchema, stockReceiveSchema, settingsSchema, userSchema, loginSchema, setupSchema, changePasswordSchema, reportFilterSchema, categorySchema, barcodeSchema } from '../shared/schemas'
 import { toCents } from './money'
+import type { SettingsInput } from '../shared/schemas'
 
 function normFilter(f: unknown): { from?: string; to?: string } {
   const p = reportFilterSchema.parse(f ?? {})
@@ -31,6 +32,28 @@ function handle(channel: string, fn: (...args: never[]) => unknown): void {
       return { ok: false, error: err instanceof Error ? err.message : String(err) }
     }
   })
+}
+
+// Authorization logic for settings.save, extracted so it can be unit-tested
+// directly (the IPC handler is a thin wrapper around this).
+// Non-admin users may change ONLY the interface language; every other setting
+// (store info, currency, tax, backup, payment methods, ...) requires
+// settings.manage, which only admins hold.
+export function saveSettingsAuthorized(input: unknown) {
+  const data: SettingsInput = settingsSchema.parse(input)
+  const u = requireUser()
+  if (!auth.hasPermission(u.id, 'settings.manage' as never)) {
+    const cur = getAllSettings()
+    const keys = Object.keys(data) as (keyof SettingsInput)[]
+    const changed = keys.filter((k) => k !== 'language' && JSON.stringify(data[k]) !== JSON.stringify(cur[k]))
+    if (changed.length > 0) throw new Error(`Permission denied: settings.manage (changed: ${changed.join(', ')})`)
+    setSetting('language', data.language)
+    audit({ userId: u.id, action: 'settings.language_changed' })
+    return getAllSettings()
+  }
+  saveSettings(data)
+  audit({ userId: u.id, action: 'settings.updated' })
+  return getAllSettings()
 }
 
 export function registerIpc(getMainWindow: () => BrowserWindow | null): void {
@@ -156,28 +179,12 @@ export function registerIpc(getMainWindow: () => BrowserWindow | null): void {
   // ---- Users ----
   handle('users.list', () => auth.listUsers())
   handle('users.create', (input: unknown) => auth.createUser(userSchema.parse(input) as never))
-  handle('users.update', (id: number, patch: unknown) => { auth.updateUser(id, patch as never); return true })
+  handle('users.update', (id: number, patch: unknown) => { auth.updateUser(id, userSchema.partial().parse(patch) as never); return true })
   handle('users.delete', (id: number) => { auth.deleteUser(id, requireUser().id); return true })
 
   // ---- Settings ----
   handle('settings.get', () => getAllSettings())
-  handle('settings.save', (input: unknown) => {
-    const data = settingsSchema.parse(input)
-    const u = requireUser()
-    if (!auth.hasPermission(u.id, 'settings.manage' as never)) {
-      // Non-admin users may only change the interface language.
-      const cur = getAllSettings()
-      const keys = Object.keys(data) as (keyof typeof data)[]
-      const changed = keys.filter((k) => k !== 'language' && JSON.stringify(data[k]) !== JSON.stringify(cur[k as keyof typeof cur]))
-      if (changed.length > 0) throw new Error(`Permission denied: settings.manage (changed: ${changed.join(', ')})`)
-      setSetting('language', data.language)
-      audit({ userId: u.id, action: 'settings.language_changed' })
-      return getAllSettings()
-    }
-    saveSettings(data)
-    audit({ userId: u.id, action: 'settings.updated' })
-    return getAllSettings()
-  })
+  handle('settings.save', (input: unknown) => saveSettingsAuthorized(input))
 
   // ---- Audit ----
   handle('audit.list', (opts: unknown) => {
@@ -216,6 +223,7 @@ export function registerIpc(getMainWindow: () => BrowserWindow | null): void {
     return res
   })
   handle('backup.pickFile', async () => {
+    requirePermission('backup.manage')
     const win = getMainWindow()
     if (!win) throw new Error('No window')
     const res = await dialog.showOpenDialog(win, { properties: ['openFile'], filters: [{ name: 'SQLite DB', extensions: ['db', 'sqlite', 'sqlite3'] }] })
@@ -239,6 +247,7 @@ export function registerIpc(getMainWindow: () => BrowserWindow | null): void {
     return true
   })
   handle('print.printers', async () => {
+    requireUser()
     const win = getMainWindow()
     if (!win) return []
     const printers = await win.webContents.getPrintersAsync()
@@ -246,8 +255,8 @@ export function registerIpc(getMainWindow: () => BrowserWindow | null): void {
   })
 
   // ---- DB info ----
-  handle('db.integrity', () => integrityCheck())
-  handle('db.path', () => getDbPath())
+  handle('db.integrity', () => { requireUser(); return integrityCheck() })
+  handle('db.path', () => { requireUser(); return getDbPath() })
   handle('app.version', () => app.getVersion())
 }
 
